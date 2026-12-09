@@ -566,6 +566,45 @@
     }
   },
   {
+    "id": "mathaeser",
+    "name": "Mathäser Filmpalast",
+    "short": "MX",
+    "category": "cinema",
+    "color": "#003778",
+    "home": "https://www.mathaeser.de/mm/programm",
+    "logo": "logos/mathaeser.png",
+    "type": {
+      "de": "Multiplex-Kino",
+      "en": "Multiplex cinema"
+    },
+    "address": [
+      "Bayerstraße 3–5, 80335 München"
+    ],
+    "intro": {
+      "de": "Der Mathäser an der Bayerstraße zwischen Hauptbahnhof und Stachus war über Jahrhunderte ein Bierausschank, zeitweise der größte der Welt; im November 1918 konstituierte sich hier der Arbeiter- und Soldatenrat. Am 21. Mai 2003 eröffnete an seiner Stelle das Multiplex-Kino der Kinopolis-Gruppe. Es zeigt aktuelle Filme, viele auch in Originalversion, und hat einen Dolby-Cinema-Saal.",
+      "en": "For centuries the Mathäser on Bayerstraße, between the main station and Stachus, was a beer hall, at times the largest in the world; Munich's Workers' and Soldiers' Council was formed here in November 1918. On 21 May 2003 the Kinopolis group's multiplex cinema opened on the site. It shows current releases, many also in the original version, and has a Dolby Cinema auditorium."
+    },
+    "photo": {
+      "file": "venues/mathaeser.jpg",
+      "credit": "Wikiolo",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Math%C3%A4serfilmpalast.jpg"
+    },
+    "student": {
+      "price": {
+        "de": "ab 7,99 €",
+        "en": "from €7.99"
+      },
+      "terms": {
+        "de": "Ermäßigt mit Ausweis (Schüler, Studierende, Azubis) · zzgl. Zuschläge für 3D, D-BOX, Dolby Cinema",
+        "en": "Reduced with ID (pupils, students, trainees) · plus surcharges for 3D, D-BOX, Dolby Cinema"
+      },
+      "selected_only": false,
+      "source": "https://www.mathaeser.de/mm/preise",
+      "checked": "2026-12-09"
+    }
+  },
+  {
     "id": "tu-film",
     "name": "der tu film",
     "short": "TU",

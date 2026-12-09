@@ -80,23 +80,77 @@ button, input, select { font: inherit; color: inherit; }
 .lang button { background: none; border: 0; padding: 4px 11px; font-weight: 700; font-size: 12.5px; letter-spacing: .06em; cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .tabs { border-bottom: 1px solid var(--line); }
-.tabs .wrap { display: flex; gap: 4px; }
+/* --tab-x shrinks on narrow phones so "Spielstätten" fits; the row scrolls rather than widening the page */
+.tabs .wrap { --tab-x: clamp(8px, 2.4vw, 14px); display: flex; overflow-x: auto; scrollbar-width: none; }
+.tabs .wrap::-webkit-scrollbar { display: none; }
 .tabs a {
-  padding: 10px 14px; text-decoration: none; color: var(--muted);
+  flex: none; padding: 10px var(--tab-x); text-decoration: none; color: var(--muted);
   font: 800 14px/1 var(--display); font-stretch: 112%; text-transform: uppercase; letter-spacing: .04em;
 }
-.tabs a:first-child { margin-left: -14px; }
+.tabs a:first-child { margin-left: calc(-1 * var(--tab-x)); }
 .tabs a:hover { color: var(--ink); }
 .tabs a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -3px var(--gold); }
 .preview-note { background: var(--gold); color: var(--on-gold); font-size: 13px; }
 .preview-note .wrap { padding-block: 8px; }
 
-/* ---------- sticky filter bar */
-.bar {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  background: var(--paper); border-bottom: 1px solid var(--line);
+/* ---------- filter sidebar
+   Wide screens: docked in a left column while the page is at the top (or always, when pinned);
+   scrolling down tucks it away and a "Filter" button brings it back as an overlay.
+   Narrow screens: always a drawer, opened from the floating button. */
+.shell { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.side {
+  display: none; position: fixed; z-index: 45; top: 0; bottom: 0; left: 0;
+  width: min(340px, 88vw); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--paper); border-right: 1px solid var(--line); box-shadow: 0 0 40px -10px rgba(0, 0, 0, .35);
+  transform: translateX(-105%); transition: transform .25s ease, visibility 0s linear .25s; visibility: hidden;
 }
-.bar .wrap { display: grid; gap: 10px; padding-block: 12px 10px; }
+body.has-side .side { display: flex; flex-direction: column; }
+body.side-open .side { transform: none; visibility: visible; transition: transform .25s ease; }
+.side-in { display: grid; gap: 18px; padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 18px; align-content: start; flex: 1; }
+.side-scrim { position: fixed; inset: 0; z-index: 44; background: rgba(10, 11, 14, .45); opacity: 0; pointer-events: none; transition: opacity .25s; }
+body.side-open .side-scrim { opacity: 1; pointer-events: auto; }
+body.side-open { overflow: hidden; }
+.side-head { display: flex; align-items: center; gap: 6px; }
+.side-title { margin: 0 auto 0 0; font: 900 22px/1 var(--display); font-stretch: 125%; text-transform: uppercase; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+.side-title .ico { width: 20px; height: 20px; }
+.count-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--gold); color: var(--on-gold); font: 800 11.5px/1 var(--body); letter-spacing: 0; }
+.count-badge:empty { display: none; }
+.icon-btn { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; padding: 0; font-size: 24px; line-height: 1; }
+.icon-btn:hover { background: var(--soft); color: var(--ink); }
+.icon-btn .ico { width: 19px; height: 19px; }
+.icon-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#side-pin { display: none; }
+.side-sec { display: grid; gap: 8px; }
+.side-h { margin: 0; font: 800 11.5px/1 var(--display); font-stretch: 125%; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.side-h::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+.side-foot { position: sticky; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--paper); border-top: 1px solid var(--line); }
+.side-foot .btn { width: 100%; justify-content: center; padding: 10px 14px; font-size: 14px; }
+/* floating button that brings the sidebar back */
+.side-fab {
+  display: none; position: fixed; z-index: 30; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  align-items: center; gap: 8px; padding: 11px 18px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--ink); color: var(--paper); font: 800 14px/1 var(--display); font-stretch: 112%; text-transform: uppercase; letter-spacing: .04em;
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .5);
+}
+.side-fab .ico { width: 18px; height: 18px; }
+.side-fab:hover { opacity: .9; }
+body.has-side:not(.side-docked):not(.side-open) .side-fab { display: inline-flex; }
+@media (min-width: 1000px) {
+  .shell { transition: grid-template-columns .25s ease, column-gap .25s ease, max-width .25s ease; }
+  body.has-side .shell { grid-template-columns: 0 minmax(0, 1fr); column-gap: 0; }
+  body.has-side .shell > main { grid-column: 2; }
+  /* docked: a real column inside the page width, lined up with the masthead */
+  body.has-side.side-docked .shell { grid-template-columns: 264px minmax(0, 1fr); column-gap: 32px; }
+  body.side-docked .side {
+    position: sticky; grid-column: 1; grid-row: 1; width: auto; transform: none; visibility: visible; transition: none;
+    max-height: var(--side-h, 100dvh); border-right: 0; box-shadow: none; background: none; margin-top: 8px;
+  }
+  body.side-docked .side-in { padding: 14px 2px 18px 0; }
+  body.side-docked #side-close, body.side-docked .side-foot { display: none; }
+  #side-pin { display: grid; }
+  .side-fab { left: max(20px, env(safe-area-inset-left, 0px)); transform: none; }
+}
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
 .search {
   flex: 1 1 220px; min-width: 0; display: flex; align-items: center; gap: 8px;
@@ -130,27 +184,34 @@ button, input, select { font: inherit; color: inherit; }
 .time-from.active { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
 .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; min-width: 0; }
 .chips::-webkit-scrollbar { display: none; }
-.more-filters { display: grid; gap: 8px; }
-.filter-toggle { display: none; }
+.side .chips { flex-wrap: wrap; overflow: visible; }
+.side .time-from { width: 100%; padding: 7px 12px; }
+/* venues: one per line in the sidebar */
+.vlist { display: grid; gap: 4px; }
+.vlist .chip { width: 100%; border-radius: var(--radius); padding: 6px 10px 6px 14px; white-space: normal; text-align: left; line-height: 1.2; }
+.vlist .chip .bub { margin: -2px 0 -2px -6px; }
+.vlist .chip .n { margin-left: auto; }
 .clear { background: none; border: 0; text-decoration: underline; color: var(--muted); cursor: pointer; font-size: 13px; padding: 4px; }
 
-/* day strip */
-.strip { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; min-width: 0; scroll-behavior: smooth; }
-.strip .m {
-  flex: none; writing-mode: vertical-rl; transform: rotate(180deg); font: 800 10px/1 var(--display);
-  font-stretch: 125%; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
-  padding: 4px 2px; border-right: 2px solid var(--ink); margin-left: 6px;
+/* mini calendar: days with events are buttons (with their count), the rest are greyed */
+.cal { display: grid; gap: 6px; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.cal-head b { font: 800 15px/1 var(--display); font-stretch: 112%; text-transform: capitalize; }
+.cal-head .icon-btn { width: 30px; height: 30px; font-size: 18px; }
+.cal-head .icon-btn:disabled { opacity: .25; cursor: default; background: none; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
+.cal-grid .wd { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding-bottom: 2px; }
+.cal-grid .d {
+  display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 38px; border-radius: 5px;
+  border: 1.5px solid transparent; background: none; padding: 2px 0; font: 700 14px/1 var(--display); font-variant-numeric: tabular-nums;
 }
-.strip a {
-  flex: none; display: grid; justify-items: center; gap: 1px; text-decoration: none;
-  min-width: 46px; padding: 5px 6px 4px; border-radius: var(--radius); border: 1.5px solid transparent;
-}
-.strip a:hover { border-color: var(--line); }
-.strip .wd { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-.strip .dn { font: 800 19px/1 var(--display); font-variant-numeric: tabular-nums; }
-.strip .ct { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.strip a.today .dn { background: var(--gold); color: var(--on-gold); padding: 1px 4px; border-radius: 3px; }
-.strip a.current { border-color: var(--ink); }
+.cal-grid .d small { font: 500 9.5px/1 var(--body); color: var(--muted); }
+.cal-grid span.d { color: var(--muted); opacity: .4; font-weight: 500; }
+.cal-grid button.d { cursor: pointer; background: var(--soft); }
+.cal-grid button.d:hover { border-color: var(--line); background: var(--paper); }
+.cal-grid .d.today { background: var(--gold); color: var(--on-gold); opacity: 1; }
+.cal-grid .d.today small { color: inherit; opacity: .75; }
+.cal-grid .d.current { border-color: var(--ink); }
 
 /* ---------- programme */
 main { padding-block: 8px 48px; }
@@ -283,7 +344,6 @@ html:has(dialog.detail[open]) { overflow: hidden; }
 /* the status badge has to fit the narrow date column (92px / 64px on smaller screens) */
 .erow .facts .state { max-width: 100%; letter-spacing: .02em; padding: 1px 5px; font-size: 10px; overflow: hidden; text-overflow: ellipsis; }
 .erow .facts > li { min-width: 0; }
-@media (max-width: 520px) { .erow .facts .state { font-size: 9px; letter-spacing: 0; padding: 1px 4px; white-space: normal; hyphens: auto; overflow-wrap: anywhere; } }
 /* the cover sits above the venue placeholder, which only shows when there is no image or it fails to load */
 .thumb > img, .media > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
 .thumb > img { transition: transform .4s ease; }
@@ -468,9 +528,6 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
   .slide-nav { top: 28%; width: 38px; height: 38px; }
   .slide-nav.prev { left: 8px; }
   .slide-nav.next { right: 8px; }
-  .filter-toggle { display: inline-flex; }
-  .more-filters:not(.open) { display: none; }
-  .strip a { min-width: 42px; }
 }
 /* two films per row on a phone: poster on top */
 @media (max-width: 520px) {
@@ -481,11 +538,39 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
   .film .fav { top: 14px; right: 14px; background: color-mix(in srgb, var(--paper) 85%, transparent); }
   .poster { aspect-ratio: 4 / 5; }
   .poster > img { object-position: top; }
-  .erow { grid-template-columns: 64px 72px minmax(0, 1fr); gap: 10px; height: 232px; }
-  .facts { font-size: 11.5px; gap: 4px; }
-  .facts .f-time { font-size: 18px; }
-  .facts .f-date { font-size: 12px; }
-  .erow .ev-title { font-size: 17px; }
+}
+/* phones: image on the left at full card height; time and facts as one line above the title; the card grows with its text */
+@media (max-width: 600px) {
+  .erow { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 6px 12px; padding: 10px 10px 10px 10px; height: auto; }
+  .erow > .thumb {
+    grid-column: 1; grid-row: 1 / 3; margin: 0; border-radius: 4px; min-height: 128px; background: var(--soft);
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .erow > .facts { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding-right: 30px; font-size: 12px; overflow: visible; }
+  .erow .facts .f-date { display: none; }
+  .erow .facts .f-time { font-size: 19px; margin: 0 2px 0 0; }
+  .erow .facts .state { font-size: 10px; }
+  .erow > .erow-body { grid-column: 2; grid-row: 2; }
+  .erow-main { overflow: visible; gap: 4px; }
+  .erow .ev-title { font-size: 18px; line-height: 1.15; -webkit-line-clamp: 3; padding-right: 0; }
+  .erow .ev-sub { -webkit-line-clamp: 2; font-size: 13px; }
+  .erow .venue { font-size: 12.5px; align-items: flex-start; }
+  .erow .tags { display: none; }
+  .erow .note { font-size: 11px; }
+  .erow .fav { top: 4px; right: 4px; }
+  .foot { padding-top: 8px; }
+  .foot .btn { padding: 5px 12px; font-size: 12.5px; }
+  .day { padding-block: 14px 4px; }
+  .day-num { font-size: 30px; }
+  .month { margin-top: 32px; }
+  main { padding-bottom: 88px; }
+  /* compact masthead: language switch next to the name, the date stamp below */
+  .masthead .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 6px 12px; padding-block: 12px 10px; }
+  .mast-right { display: contents; }
+  .lang { grid-column: 2; grid-row: 1; }
+  .updated { grid-column: 1 / -1; font-size: 11.5px; }
+  .brand-name { font-size: 30px; }
+  .brand-sub { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
@@ -518,33 +603,42 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
   </div>
 </nav>
 
-<div class="bar">
-  <div class="wrap">
-    <div class="row">
+<div class="shell wrap">
+  <aside class="side" id="side" aria-labelledby="side-title">
+    <div class="side-in">
+      <div class="side-head">
+        <h2 class="side-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="side-title">Filter</span><span class="count-badge" id="side-n"></span></h2>
+        <button class="clear" id="clear" type="button">Zurücksetzen</button>
+        <button class="icon-btn" id="side-pin" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+        <button class="icon-btn" id="side-close" type="button">×</button>
+      </div>
       <label class="search" for="q">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" autocomplete="off">
       </label>
-      <button class="toggle" id="available" type="button" aria-pressed="false">Nur mit Karten</button>
-      <button class="toggle" id="student" type="button" aria-pressed="false">Studi-Preise</button>
-      <button class="toggle" id="favs" type="button" aria-pressed="false">Favoriten</button>
-      <input class="date-jump" id="date" type="date">
-      <select class="date-jump time-from" id="from"></select>
-      <button class="chip filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="more-filters">Filter</button>
+      <div class="toggles">
+        <button class="toggle" id="available" type="button" aria-pressed="false">Nur mit Karten</button>
+        <button class="toggle" id="student" type="button" aria-pressed="false">Studi-Preise</button>
+        <button class="toggle" id="favs" type="button" aria-pressed="false">Favoriten</button>
+      </div>
+      <section class="side-sec"><h3 class="side-h" id="h-date">Datum</h3>
+        <nav class="cal" id="cal" aria-labelledby="h-date"></nav>
+        <select class="date-jump time-from" id="from"></select>
+      </section>
+      <section class="side-sec"><h3 class="side-h" id="h-cats">Kategorie</h3><div class="chips" id="cats" role="group" aria-labelledby="h-cats"></div></section>
+      <section class="side-sec"><h3 class="side-h" id="h-venues">Spielstätten</h3><div class="vlist" id="venues" role="group" aria-labelledby="h-venues"></div></section>
     </div>
-    <div class="more-filters" id="more-filters">
-      <div class="row"><div class="chips" id="cats" aria-label="Kategorie"></div><button class="clear" id="clear" type="button">Zurücksetzen</button></div>
-      <div class="chips" id="venues" aria-label="Häuser"></div>
-    </div>
-    <nav class="strip" id="strip" aria-label="Tage"></nav>
-  </div>
-</div>
+    <div class="side-foot"><button class="btn primary" id="side-done" type="button"></button></div>
+  </aside>
 
-<main class="wrap">
-  <div id="page"></div>
-  <p class="status-msg" id="status-msg" role="status"></p>
-  <div id="programme"></div>
-</main>
+  <main>
+    <div id="page"></div>
+    <p class="status-msg" id="status-msg" role="status"></p>
+    <div id="programme"></div>
+  </main>
+</div>
+<div class="side-scrim" id="side-scrim"></div>
+<button class="side-fab" id="side-fab" type="button" aria-controls="side" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="fab-label">Filter</span><span class="count-badge" id="fab-n"></span></button>
 <dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
 
 <footer>
@@ -583,6 +677,9 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
       noOtherDates: "Keine weiteren Termine im Spielplan.", until: "bis",
       favNone: "Noch keine Favoriten. Tippe auf den Stern bei einem Termin, um ihn hier zu sammeln.",
       jump: "Zu Datum springen",
+      dateH: "Datum", catsH: "Kategorie", venuesH: "Spielstätten", prevMonth: "Vorheriger Monat", nextMonth: "Nächster Monat",
+      pin: "Seitenleiste immer zeigen", unpin: "Seitenleiste beim Scrollen ausblenden",
+      showN: (n) => `${n} ${n === 1 ? "Termin" : "Termine"} anzeigen`,
       anyTime: "Jede Uhrzeit", fromTime: (h) => `ab ${h} Uhr`, timeLabel: "Beginn ab Uhrzeit",
       cat: { theatre: "Theater", opera: "Oper", concert: "Konzert", cinema: "Kino" },
       stageEvents: "Bühne & Konzert", films: "Kino",
@@ -617,6 +714,9 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
       noOtherDates: "No other dates in the programme.", until: "until",
       favNone: "No favourites yet. Tap the star on an event to collect it here.",
       jump: "Jump to date",
+      dateH: "Date", catsH: "Category", venuesH: "Venues", prevMonth: "Previous month", nextMonth: "Next month",
+      pin: "Always show the sidebar", unpin: "Hide the sidebar when scrolling",
+      showN: (n) => `Show ${n} ${n === 1 ? "event" : "events"}`,
       anyTime: "Any time", fromTime: (h) => `from ${h > 12 ? `${h - 12} pm` : h === 12 ? "noon" : `${h} am`}`, timeLabel: "Starting from",
       cat: { theatre: "Theatre", opera: "Opera", concert: "Concert", cinema: "Cinema" },
       stageEvents: "Stage & concerts", films: "Cinema",
@@ -676,6 +776,10 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
     fromHour: store.get("from", null),   // only events starting at or after this hour
     favs: new Set(store.get("favs", [])),   // event ids, or "film:<venue>|<title>" for a film with all its screenings
     favsOnly: store.get("favsOnly", false),
+    sidePinned: store.get("sidePinned", false),   // wide screens: keep the filter sidebar docked while scrolling
+    sideOpen: false,   // sidebar shown as an overlay / drawer
+    calMonth: null,    // "YYYY-MM" shown in the mini calendar
+    curDay: null,      // day currently at the top of the programme
     data: null,
     status: null,
     days: [],        // [{key, items}]
@@ -1058,8 +1162,8 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
     if (idx >= state.rendered) renderMore(idx - state.rendered + 3);
     const el = document.getElementById(`day-${state.days[idx].key}`);
     if (!el) return;
-    const barH = $(".bar").getBoundingClientRect().height;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - barH - 6, behavior: "smooth" });
+    setSideOpen(false);
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 8, behavior: "smooth" });
   }
 
   // ------------------------------------------------------------------ today
@@ -1185,7 +1289,8 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
 
   function renderPage() {
     const { view, id } = state.route;
-    $(".bar").hidden = view !== "spielplan";
+    document.body.classList.toggle("has-side", view === "spielplan");
+    if (view !== "spielplan") setSideOpen(false);
     const venue = view === "venue" ? venueMap()[id] : null;
     clearInterval(slideTimer);
     $("#page").innerHTML = view === "today" ? todayHTML() : view === "venues" ? venuesHTML() : venue ? venueHTML(venue) : "";
@@ -1198,18 +1303,74 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
   }
 
   // ------------------------------------------------------------------ chrome (filters, strip, footer)
-  function renderStrip() {
-    const strip = $("#strip");
+  // mini calendar in the sidebar: one month, Monday first; days with (filtered) events jump to that day
+  function calRange() {
     const today = todayKey();
-    let html = "", lastMonth = "";
-    for (const day of state.days.slice(0, 120)) {
-      const d = keyToDate(day.key);
-      const m = day.key.slice(0, 7);
-      if (m !== lastMonth) { html += `<span class="m">${esc(fmt({ month: "short" }).format(d))}</span>`; lastMonth = m; }
-      html += `<a href="#day-${day.key}" data-key="${day.key}" class="${day.key === today ? "today" : ""}">
-        <span class="wd">${t().wd[d.getUTCDay()]}</span><span class="dn">${d.getUTCDate()}</span><span class="ct">${day.items.length}</span></a>`;
+    const last = state.data.events.reduce((m, e) => (e.start > m ? e.start : m), today).slice(0, 7);
+    return [today.slice(0, 7), last];
+  }
+  const shiftMonth = (ym, n) => {
+    const [y, m] = ym.split("-").map(Number);
+    const d = new Date(Date.UTC(y, m - 1 + n, 1));
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+  };
+  function renderCal() {
+    const [first, last] = calRange();
+    let ym = state.calMonth || (state.curDay || state.days[0]?.key || todayKey()).slice(0, 7);
+    if (ym < first) ym = first;
+    if (ym > last) ym = last;
+    state.calMonth = ym;
+    const counts = new Map(state.days.map((d) => [d.key, d.items.length]));
+    const today = todayKey();
+    const [y, m] = ym.split("-").map(Number);
+    const lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+    const len = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const wd = [1, 2, 3, 4, 5, 6, 0].map((i) => `<span class="wd">${esc(t().wd[i].slice(0, 2))}</span>`).join("");
+    let cells = "<span></span>".repeat(lead);
+    for (let d = 1; d <= len; d++) {
+      const key = `${ym}-${String(d).padStart(2, "0")}`;
+      const n = key >= today ? counts.get(key) : 0;
+      const cls = `d${key === today ? " today" : ""}${key === state.curDay ? " current" : ""}`;
+      cells += n
+        ? `<button type="button" class="${cls}" data-key="${key}" aria-label="${esc(fmt({ weekday: "long", day: "numeric", month: "long" }).format(keyToDate(key)))}: ${esc(t().events(n))}"><span>${d}</span><small>${n}</small></button>`
+        : `<span class="${cls}">${d}</span>`;
     }
-    strip.innerHTML = html;
+    $("#cal").innerHTML = `<div class="cal-head">
+        <button class="icon-btn" type="button" data-month="-1" aria-label="${esc(t().prevMonth)}" ${ym <= first ? "disabled" : ""}>‹</button>
+        <b>${esc(fmt({ month: "long", year: "numeric" }).format(keyToDate(`${ym}-15`)))}</b>
+        <button class="icon-btn" type="button" data-month="1" aria-label="${esc(t().nextMonth)}" ${ym >= last ? "disabled" : ""}>›</button>
+      </div><div class="cal-grid">${wd}${cells}</div>`;
+  }
+
+  // number of active filters (student prices only change what is shown, so they don't count)
+  function filterCount() {
+    return state.venues.size + state.cats.size + (state.q ? 1 : 0) + (state.availableOnly ? 1 : 0) + (state.favsOnly ? 1 : 0) + (state.fromHour !== null ? 1 : 0);
+  }
+
+  // ------------------------------------------------------------------ sidebar docking
+  const wide = matchMedia("(min-width: 1000px)");
+  let docked = false;
+  function setSideOpen(open) {
+    state.sideOpen = open && !docked;
+    document.body.classList.toggle("side-open", state.sideOpen);
+    $("#side-fab").setAttribute("aria-expanded", state.sideOpen);
+  }
+  // docked = a column next to the programme; only on wide screens, and only near the top unless pinned.
+  // Two thresholds, so the column doesn't flicker on and off around one scroll position.
+  function updateSide() {
+    const on = document.body.classList.contains("has-side") && wide.matches;
+    const y = window.scrollY;
+    const next = on && (state.sidePinned || (docked ? y < 260 : y < 120));
+    if (next !== docked) {
+      docked = next;
+      document.body.classList.toggle("side-docked", docked);
+      if (docked) setSideOpen(false);
+    }
+    // a docked sidebar scrolls on its own and never runs past the bottom of the window
+    if (docked) {
+      const top = Math.max(0, $("#side").getBoundingClientRect().top);
+      document.documentElement.style.setProperty("--side-h", `${Math.round(window.innerHeight - top)}px`);
+    }
   }
 
   function renderChips() {
@@ -1243,10 +1404,18 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
     from.classList.toggle("active", state.fromHour !== null);
     from.setAttribute("aria-label", t().timeLabel);
     from.title = t().timeLabel;
-    $("#filter-toggle").textContent = t().filters;
     $("#clear").textContent = t().clear;
-    $("#date").setAttribute("aria-label", t().jump);
-    $("#date").title = t().jump;
+    $("#clear").hidden = !filterCount();
+    $("#side-title").textContent = $("#fab-label").textContent = t().filters;
+    $("#side-n").textContent = $("#fab-n").textContent = filterCount() || "";
+    $("#h-date").textContent = t().dateH;
+    $("#h-cats").textContent = t().catsH;
+    $("#h-venues").textContent = t().venuesH;
+    const pin = $("#side-pin");
+    pin.setAttribute("aria-pressed", state.sidePinned);
+    pin.title = pin.ariaLabel = state.sidePinned ? t().unpin : t().pin;
+    $("#side-close").title = $("#side-close").ariaLabel = t().close;
+    $("#side-done").textContent = t().showN(state.days.reduce((n, d) => n + d.items.length, 0));
     $("#sources-h").textContent = t().sources;
     $("#fine").textContent = t().fine;
     document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === state.lang));
@@ -1262,7 +1431,6 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
     } else up.textContent = "";
 
     // sources
-    const today = todayKey();
     const counts = upcomingCounts();
     const st = state.status?.venues || {};
     $("#sources").innerHTML = state.data.venues.map((v) => {
@@ -1274,40 +1442,30 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
       return `<div class="src">${venueBubble(v)}<a href="${esc(v.home)}" target="_blank" rel="noopener">${esc(v.name)}</a>
         <span class="n ${bad ? "bad" : ""}">${esc(label)}</span></div>`;
     }).join("");
-    const dates = state.data.events.map((e) => e.start.slice(0, 10)).filter((k) => k >= today).sort();
-    const dateEl = $("#date");
-    if (dates.length) { dateEl.min = dates[0]; dateEl.max = dates[dates.length - 1]; }
   }
 
   function refresh({ keepScroll = false } = {}) {
     buildDays();
     renderChips();
     renderChrome();
-    renderStrip();
+    renderCal();
     renderPage();
     renderProgramme();
     if (!keepScroll) window.scrollTo({ top: 0 });
-    setBarHeight();
+    updateSide();
   }
 
-  function setBarHeight() {
-    const h = $(".bar").getBoundingClientRect().height;
-    document.documentElement.style.setProperty("--bar-h", `${Math.round(h) + 12}px`);
-  }
-
-  function syncStripToScroll() {
-    const barH = $(".bar").getBoundingClientRect().height;
+  // the calendar marks the day at the top of the window and follows it into the next month
+  function syncCalToScroll() {
     let current = null;
     for (const sec of document.querySelectorAll(".day")) {
-      if (sec.getBoundingClientRect().top - barH - 20 <= 0) current = sec.dataset.key; else break;
+      if (sec.getBoundingClientRect().top - 40 <= 0) current = sec.dataset.key; else break;
     }
-    document.querySelectorAll("#strip a").forEach((a) => a.classList.toggle("current", a.dataset.key === current));
-    const active = $(`#strip a[data-key="${current}"]`);
-    if (active) {
-      const strip = $("#strip");
-      const r = active.getBoundingClientRect(), s = strip.getBoundingClientRect();
-      if (r.left < s.left || r.right > s.right) strip.scrollLeft += r.left - s.left - s.width / 3;
-    }
+    current ??= state.days[0]?.key ?? null;
+    if (current === state.curDay) return;
+    state.curDay = current;
+    if (current) state.calMonth = current.slice(0, 7);
+    renderCal();
   }
 
   // ------------------------------------------------------------------ events
@@ -1366,24 +1524,32 @@ footer .wrap { padding-block: 24px 40px; display: grid; gap: 14px; }
       store.set("venues", [...state.venues]); refresh();
     });
     $("#clear").addEventListener("click", () => {
-      state.venues.clear(); state.cats.clear(); state.q = ""; state.availableOnly = false; state.fromHour = null;
-      $("#q").value = ""; store.set("venues", []); store.set("cats", []); store.set("available", false); store.set("from", null); refresh();
+      state.venues.clear(); state.cats.clear(); state.q = ""; state.availableOnly = false; state.fromHour = null; state.favsOnly = false;
+      $("#q").value = ""; store.set("venues", []); store.set("cats", []); store.set("available", false); store.set("from", null); store.set("favsOnly", false); refresh();
     });
-    $("#filter-toggle").addEventListener("click", (ev) => {
-      const open = $("#more-filters").classList.toggle("open");
-      ev.currentTarget.setAttribute("aria-expanded", open); setBarHeight();
+    // sidebar: open / close / pin
+    $("#side-fab").addEventListener("click", () => setSideOpen(true));
+    $("#side-close").addEventListener("click", () => setSideOpen(false));
+    $("#side-done").addEventListener("click", () => setSideOpen(false));
+    $("#side-scrim").addEventListener("click", () => setSideOpen(false));
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && state.sideOpen && !$("#detail").open) setSideOpen(false); });
+    $("#side-pin").addEventListener("click", () => {
+      state.sidePinned = !state.sidePinned; store.set("sidePinned", state.sidePinned);
+      renderChrome(); updateSide();
     });
-    $("#date").addEventListener("change", (ev) => { if (ev.target.value) jumpTo(ev.target.value); });
-    $("#strip").addEventListener("click", (ev) => {
-      const a = ev.target.closest("a[data-key]"); if (!a) return;
-      ev.preventDefault(); jumpTo(a.dataset.key);
+    $("#cal").addEventListener("click", (ev) => {
+      const nav = ev.target.closest("[data-month]");
+      if (nav) { state.calMonth = shiftMonth(state.calMonth, Number(nav.dataset.month)); renderCal(); return; }
+      const d = ev.target.closest("[data-key]");
+      if (d) jumpTo(d.dataset.key);
     });
     let ticking = false;
     window.addEventListener("scroll", () => {
       if (ticking) return; ticking = true;
-      requestAnimationFrame(() => { syncStripToScroll(); ticking = false; });
+      requestAnimationFrame(() => { updateSide(); syncCalToScroll(); ticking = false; });
     }, { passive: true });
-    window.addEventListener("resize", setBarHeight);
+    window.addEventListener("resize", updateSide);
+    wide.addEventListener("change", () => { setSideOpen(false); updateSide(); });
     window.addEventListener("hashchange", navigate);
     $("#page").addEventListener("click", (ev) => {
       const b = ev.target.closest("[data-today-cat]"); if (!b) return;

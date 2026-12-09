@@ -658,6 +658,85 @@ def cinema_muenchen():
     return out
 
 
+# ---------------------------------------------------------------- Mathäser Filmpalast
+def _mathaeser_versions(perf):
+    """Language version first (it is shown next to the time), then 3D, then labels like 'Preview'."""
+    versions, formats = [], []
+    for icon in perf.select(".prog2__tech .tech__icon"):
+        cls, label = " ".join(icon.get("class", [])), text(icon)
+        if "tech__omu" in cls:
+            versions.append("OmeU" if "UT:Englisch" in label else "OmdU" if "UT:Deutsch" in label else "OmU")
+        elif "tech__ov" in cls:
+            versions.append("OV")
+        elif "tech__3d" in cls:
+            formats.append("3D")
+    event_label = text(perf.select_one(".prog2__event")).strip(" *")
+    return list(dict.fromkeys(versions + formats + ([event_label] if event_label else [])))
+
+
+def _mathaeser_day(label, today):
+    """'Heute', 'Morgen' or 'Fr. 11.12.' -> date"""
+    if label.startswith("Heute"):
+        return today
+    if label.startswith("Morgen"):
+        return today + timedelta(days=1)
+    dm = re.search(r"(\d{1,2})\.(\d{1,2})\.", label)
+    if not dm:
+        return None
+    d, mo = int(dm.group(1)), int(dm.group(2))
+    return datetime(year_for_month(mo), mo, d).date()
+
+
+def mathaeser():
+    """Server-rendered weekly pages (/mm/programm, /mm/programm/woche-2, ...). Each film lists its
+    days in a nav (.prog-nav__item[data-index]) and one block of screenings per day, in the same order."""
+    base = "https://www.mathaeser.de/mm/programm"
+    today = datetime.now(TZ).date()
+    out = []
+    for week in range(1, 9):
+        if week > 1:
+            time.sleep(0.5)
+        page = soup(base if week == 1 else f"{base}/woche-{week}")
+        films = page.select("section.movie")
+        if not films:
+            break
+        for film in films:
+            link = film.select_one("h2 .hl-link")
+            if not link:
+                continue
+            title = text(link)
+            url = absolute(base, link.get("href"))
+            poster = film.select_one("img[src*='plakate']")
+            mins = re.search(r"Dauer:\s*(\d+)\s*Min", text(film.select_one(".movie__specs")))
+            days = [text(n.select_one(".prog-nav__day")) for n in film.select(".prog-nav__item[data-index]")]
+            blocks = film.select(".slider-6-program > .prog-day__wrapper")
+            for day, block in zip(days, blocks):
+                date = _mathaeser_day(day, today)
+                if not date:
+                    continue
+                for perf in block.select(".prog2__cont"):
+                    hm = find_time(text(perf.select_one(".prog2__time")))
+                    if not hm:
+                        continue
+                    free = re.search(r"(\d+)\s*%\s*frei", text(perf.select_one(".prog2__scale")))
+                    free = int(free.group(1)) if free else None
+                    buy = perf.select_one("a.buy__btn")
+                    price = text(buy.select_one("b")) if buy else ""
+                    out.append(event(
+                        "mathaeser", title, local_dt(date.year, date.month, date.day, *hm),
+                        stage=text(perf.select_one(".prog2__hall-num div")) or None,
+                        genre="Film",
+                        tags=_mathaeser_versions(perf),
+                        status="unknown" if free is None else "sold_out" if free == 0 else "few" if free <= 10 else "available",
+                        price=f"ab {price} €" if price else None,
+                        duration_min=int(mins.group(1)) if mins else None,
+                        image=poster.get("src") if poster else None,
+                        url=url,
+                        ticket_url=absolute(base, buy.get("href")) if buy else None,
+                    ))
+    return out
+
+
 # ---------------------------------------------------------------- BR Symphonieorchester
 def br_symphonieorchester():
     today = datetime.now(TZ)
@@ -832,6 +911,7 @@ SCRAPERS = {
     "gaertnerplatz": gaertnerplatz,
     "metropoltheater": metropoltheater,
     "cinema-muenchen": cinema_muenchen,
+    "mathaeser": mathaeser,
     "brso": br_symphonieorchester,
     "muffatwerk": muffatwerk,
     "schwere-reiter": schwere_reiter,

@@ -43,6 +43,8 @@ BRANDING = {
     "city-kino-atelier": ("https://www.city-kinos.de/favicon/apple-touch-icon.png", "#2e8540"),
     # white "C" on a navy-to-red gradient: used as it is, the colour is the gradient's navy
     "cinema-muenchen": ("https://cinema-muenchen.com/wp-content/uploads/sites/5/2022/09/cropped-favicon_cinema_neu-1-180x180.png", "#162a47", "as-is"),
+    # white "m" with red brackets on navy: used as it is, so the red sets it apart from Cinema München's navy
+    "mathaeser": ("https://www.mathaeser.de/assets/img/mm/apple-touch-icon.png", "#003778", "as-is"),
     # white "der tu film" wordmark on TUM blue, stacked as "der tu" / "film"
     "tu-film": ("https://www.tu-film.de/logo_white.png", "#0065bd", [[0, 1], [2]]),
     # staatsoper.de blocks automated requests: no icon, keeps its colour and text label

@@ -1,75 +1,9 @@
 {
- "generated_at": "2026-12-09T21:58:23+00:00",
+ "generated_at": "2026-12-09T14:18:27+00:00",
  "venues": {
-  "residenztheater": {
+  "mathaeser": {
    "ok": true,
-   "count": 177
-  },
-  "kammerspiele": {
-   "ok": true,
-   "count": 174
-  },
-  "volkstheater": {
-   "ok": true,
-   "count": 101
-  },
-  "deutsches-theater": {
-   "ok": true,
-   "count": 468
-  },
-  "metropoltheater": {
-   "ok": true,
-   "count": 53
-  },
-  "schwere-reiter": {
-   "ok": true,
-   "count": 33
-  },
-  "hochx": {
-   "ok": true,
-   "count": 26
-  },
-  "isarphilharmonie": {
-   "ok": true,
-   "count": 168
-  },
-  "muenchner-philharmoniker": {
-   "ok": true,
-   "count": 83
-  },
-  "brso": {
-   "ok": true,
-   "count": 91
-  },
-  "muffatwerk": {
-   "ok": false,
-   "error": "RuntimeError: no events found (page layout changed?)",
-   "kept_previous": true,
-   "count": 164
-  },
-  "bayerische-staatsoper": {
-   "ok": true,
-   "count": 167
-  },
-  "gaertnerplatz": {
-   "ok": true,
-   "count": 232
-  },
-  "museum-lichtspiele": {
-   "ok": true,
-   "count": 143
-  },
-  "city-kino-atelier": {
-   "ok": true,
-   "count": 142
-  },
-  "cinema-muenchen": {
-   "ok": true,
-   "count": 59
-  },
-  "tu-film": {
-   "ok": true,
-   "count": 11
+   "count": 689
   }
  }
 }
