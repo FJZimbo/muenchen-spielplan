@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-10T18:05:02+00:00",
+ "generated_at": "2026-12-11T19:28:15+00:00",
  "venues": {
   "residenztheater": {
    "ok": true,
-   "count": 177
+   "count": 175
   },
   "kammerspiele": {
    "ok": true,
-   "count": 172
+   "count": 169
   },
   "volkstheater": {
    "ok": true,
-   "count": 100
+   "count": 98
   },
   "deutsches-theater": {
    "ok": true,
-   "count": 467
+   "count": 472
   },
   "metropoltheater": {
    "ok": true,
@@ -27,7 +27,7 @@
   },
   "hochx": {
    "ok": true,
-   "count": 24
+   "count": 22
   },
   "isarphilharmonie": {
    "ok": true,
@@ -35,11 +35,11 @@
   },
   "muenchner-philharmoniker": {
    "ok": true,
-   "count": 83
+   "count": 82
   },
   "brso": {
    "ok": true,
-   "count": 90
+   "count": 87
   },
   "muffatwerk": {
    "ok": false,
@@ -49,33 +49,33 @@
   },
   "bayerische-staatsoper": {
    "ok": true,
-   "count": 165
+   "count": 163
   },
   "gaertnerplatz": {
    "ok": false,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x74d8ce23c740>, 'Connection to www.gaertnerplatztheater.de timed out.",
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x75f5d5451a90>, 'Connection to www.gaertnerplatztheater.de timed out.",
    "kept_previous": true,
-   "count": 230
+   "count": 228
   },
   "museum-lichtspiele": {
    "ok": true,
-   "count": 128
+   "count": 114
   },
   "city-kino-atelier": {
    "ok": true,
-   "count": 133
+   "count": 118
   },
   "cinema-muenchen": {
    "ok": true,
-   "count": 58
+   "count": 55
   },
   "mathaeser": {
    "ok": true,
-   "count": 622
+   "count": 697
   },
   "tu-film": {
    "ok": true,
-   "count": 10
+   "count": 9
   }
  }
 }
