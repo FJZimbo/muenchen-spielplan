@@ -1,33 +1,33 @@
 {
- "generated_at": "2026-12-11T19:28:15+00:00",
+ "generated_at": "2026-12-12T18:05:12+00:00",
  "venues": {
   "residenztheater": {
    "ok": true,
-   "count": 175
+   "count": 167
   },
   "kammerspiele": {
    "ok": true,
-   "count": 169
+   "count": 166
   },
   "volkstheater": {
    "ok": true,
-   "count": 98
+   "count": 97
   },
   "deutsches-theater": {
    "ok": true,
-   "count": 472
+   "count": 471
   },
   "metropoltheater": {
    "ok": true,
-   "count": 53
+   "count": 52
   },
   "schwere-reiter": {
    "ok": true,
-   "count": 33
+   "count": 32
   },
   "hochx": {
    "ok": true,
-   "count": 22
+   "count": 21
   },
   "isarphilharmonie": {
    "ok": true,
@@ -35,43 +35,43 @@
   },
   "muenchner-philharmoniker": {
    "ok": true,
-   "count": 82
+   "count": 81
   },
   "brso": {
    "ok": true,
-   "count": 87
+   "count": 84
   },
   "muffatwerk": {
    "ok": false,
    "error": "RuntimeError: no events found (page layout changed?)",
    "kept_previous": true,
-   "count": 164
+   "count": 163
   },
   "bayerische-staatsoper": {
    "ok": true,
-   "count": 163
+   "count": 164
   },
   "gaertnerplatz": {
    "ok": false,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x75f5d5451a90>, 'Connection to www.gaertnerplatztheater.de timed out.",
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x7794afb7eff0>, 'Connection to www.gaertnerplatztheater.de timed out.",
    "kept_previous": true,
-   "count": 228
+   "count": 226
   },
   "museum-lichtspiele": {
    "ok": true,
-   "count": 114
+   "count": 95
   },
   "city-kino-atelier": {
    "ok": true,
-   "count": 118
+   "count": 102
   },
   "cinema-muenchen": {
    "ok": true,
-   "count": 55
+   "count": 51
   },
   "mathaeser": {
    "ok": true,
-   "count": 697
+   "count": 652
   },
   "tu-film": {
    "ok": true,
