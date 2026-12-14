@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-13T17:30:32+00:00",
+ "generated_at": "2026-12-14T19:05:03+00:00",
  "venues": {
   "residenztheater": {
    "ok": true,
-   "count": 161
+   "count": 153
   },
   "kammerspiele": {
    "ok": true,
-   "count": 160
+   "count": 159
   },
   "volkstheater": {
    "ok": true,
-   "count": 95
+   "count": 93
   },
   "deutsches-theater": {
    "ok": true,
-   "count": 468
+   "count": 465
   },
   "metropoltheater": {
    "ok": true,
-   "count": 51
+   "count": 50
   },
   "schwere-reiter": {
    "ok": true,
@@ -27,7 +27,7 @@
   },
   "hochx": {
    "ok": true,
-   "count": 21
+   "count": 19
   },
   "isarphilharmonie": {
    "ok": true,
@@ -35,41 +35,43 @@
   },
   "muenchner-philharmoniker": {
    "ok": true,
-   "count": 80
+   "count": 79
   },
   "brso": {
    "ok": true,
-   "count": 83
+   "count": 81
   },
   "muffatwerk": {
    "ok": false,
    "error": "RuntimeError: no events found (page layout changed?)",
    "kept_previous": true,
-   "count": 162
+   "count": 160
   },
   "bayerische-staatsoper": {
    "ok": true,
-   "count": 159
+   "count": 158
   },
   "gaertnerplatz": {
-   "ok": true,
-   "count": 224
+   "ok": false,
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x71ddb18a5dc0>, 'Connection to www.gaertnerplatztheater.de timed out.",
+   "kept_previous": true,
+   "count": 221
   },
   "museum-lichtspiele": {
    "ok": true,
-   "count": 72
+   "count": 163
   },
   "city-kino-atelier": {
    "ok": true,
-   "count": 80
+   "count": 78
   },
   "cinema-muenchen": {
    "ok": true,
-   "count": 47
+   "count": 45
   },
   "mathaeser": {
    "ok": true,
-   "count": 624
+   "count": 711
   },
   "tu-film": {
    "ok": true,
