@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-14T19:05:03+00:00",
+ "generated_at": "2026-12-15T23:01:40+00:00",
  "venues": {
   "residenztheater": {
    "ok": true,
-   "count": 153
+   "count": 139
   },
   "kammerspiele": {
    "ok": true,
-   "count": 159
+   "count": 175
   },
   "volkstheater": {
    "ok": true,
-   "count": 93
+   "count": 91
   },
   "deutsches-theater": {
    "ok": true,
-   "count": 465
+   "count": 464
   },
   "metropoltheater": {
    "ok": true,
-   "count": 50
+   "count": 49
   },
   "schwere-reiter": {
    "ok": true,
@@ -27,7 +27,7 @@
   },
   "hochx": {
    "ok": true,
-   "count": 19
+   "count": 17
   },
   "isarphilharmonie": {
    "ok": true,
@@ -45,7 +45,7 @@
    "ok": false,
    "error": "RuntimeError: no events found (page layout changed?)",
    "kept_previous": true,
-   "count": 160
+   "count": 158
   },
   "bayerische-staatsoper": {
    "ok": true,
@@ -53,29 +53,29 @@
   },
   "gaertnerplatz": {
    "ok": false,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x71ddb18a5dc0>, 'Connection to www.gaertnerplatztheater.de timed out.",
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x78eb99bde0f0>, 'Connection to www.gaertnerplatztheater.de timed out.",
    "kept_previous": true,
-   "count": 221
+   "count": 219
   },
   "museum-lichtspiele": {
    "ok": true,
-   "count": 163
+   "count": 134
   },
   "city-kino-atelier": {
    "ok": true,
-   "count": 78
+   "count": 161
   },
   "cinema-muenchen": {
    "ok": true,
-   "count": 45
+   "count": 52
   },
   "mathaeser": {
    "ok": true,
-   "count": 711
+   "count": 664
   },
   "tu-film": {
    "ok": true,
-   "count": 9
+   "count": 8
   }
  }
 }
