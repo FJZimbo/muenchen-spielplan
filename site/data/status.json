@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T23:01:40+00:00",
+ "generated_at": "2026-12-16T14:19:19+00:00",
  "venues": {
   "residenztheater": {
    "ok": true,
@@ -11,15 +11,15 @@
   },
   "volkstheater": {
    "ok": true,
-   "count": 91
+   "count": 89
   },
   "deutsches-theater": {
    "ok": true,
-   "count": 464
+   "count": 463
   },
   "metropoltheater": {
    "ok": true,
-   "count": 49
+   "count": 48
   },
   "schwere-reiter": {
    "ok": true,
@@ -35,7 +35,7 @@
   },
   "muenchner-philharmoniker": {
    "ok": true,
-   "count": 79
+   "count": 78
   },
   "brso": {
    "ok": true,
@@ -45,17 +45,19 @@
    "ok": false,
    "error": "RuntimeError: no events found (page layout changed?)",
    "kept_previous": true,
-   "count": 158
+   "count": 156
   },
   "bayerische-staatsoper": {
-   "ok": true,
-   "count": 158
+   "ok": false,
+   "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.in-muenchen.de/locations/nationaltheater.html",
+   "kept_previous": true,
+   "count": 157
   },
   "gaertnerplatz": {
    "ok": false,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x78eb99bde0f0>, 'Connection to www.gaertnerplatztheater.de timed out.",
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x74eb1f776210>, 'Connection to www.gaertnerplatztheater.de timed out.",
    "kept_previous": true,
-   "count": 219
+   "count": 217
   },
   "museum-lichtspiele": {
    "ok": true,
@@ -63,15 +65,15 @@
   },
   "city-kino-atelier": {
    "ok": true,
-   "count": 161
+   "count": 159
   },
   "cinema-muenchen": {
    "ok": true,
-   "count": 52
+   "count": 50
   },
   "mathaeser": {
    "ok": true,
-   "count": 664
+   "count": 631
   },
   "tu-film": {
    "ok": true,
