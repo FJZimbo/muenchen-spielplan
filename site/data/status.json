@@ -1,35 +1,33 @@
 {
- "generated_at": "2026-12-20T09:21:33+00:00",
+ "generated_at": "2026-12-21T10:29:46+00:00",
  "venues": {
   "residenztheater": {
    "ok": true,
-   "count": 172
+   "count": 165
   },
   "kammerspiele": {
    "ok": true,
-   "count": 162
+   "count": 159
   },
   "volkstheater": {
    "ok": true,
-   "count": 103
+   "count": 102
   },
   "deutsches-theater": {
    "ok": true,
-   "count": 458
+   "count": 456
   },
   "metropoltheater": {
    "ok": true,
-   "count": 44
+   "count": 43
   },
   "schwere-reiter": {
    "ok": true,
-   "count": 28
+   "count": 26
   },
   "hochx": {
-   "ok": false,
-   "error": "ConnectionError: HTTPSConnectionPool(host='theater-hochx.de', port=443): Max retries exceeded with url: /?post_type=tribe_events&ical=1&eventDisplay=list (Caused by NewConnectionError(\"HTTPSConnection(host='theater-hochx.de', port=443): Failed to establish a new connection: [Errno 101] Network is un",
-   "kept_previous": true,
-   "count": 22
+   "ok": true,
+   "count": 21
   },
   "isarphilharmonie": {
    "ok": true,
@@ -47,35 +45,35 @@
    "ok": false,
    "error": "RuntimeError: no events found (page layout changed?)",
    "kept_previous": true,
-   "count": 154
+   "count": 152
   },
   "bayerische-staatsoper": {
    "ok": false,
    "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.in-muenchen.de/locations/nationaltheater.html",
    "kept_previous": true,
-   "count": 146
+   "count": 145
   },
   "gaertnerplatz": {
    "ok": false,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x7f1df3be42c0>, 'Connection to www.gaertnerplatztheater.de timed out.",
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x7f713bb8a6f0>, 'Connection to www.gaertnerplatztheater.de timed out.",
    "kept_previous": true,
-   "count": 206
+   "count": 204
   },
   "museum-lichtspiele": {
    "ok": true,
-   "count": 68
+   "count": 50
   },
   "city-kino-atelier": {
    "ok": true,
-   "count": 107
+   "count": 88
   },
   "cinema-muenchen": {
    "ok": true,
-   "count": 37
+   "count": 36
   },
   "mathaeser": {
    "ok": true,
-   "count": 739
+   "count": 681
   },
   "tu-film": {
    "ok": true,
