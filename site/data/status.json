@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-23T09:56:51+00:00",
+ "generated_at": "2026-12-24T10:12:09+00:00",
  "venues": {
   "residenztheater": {
    "ok": true,
-   "count": 156
+   "count": 155
   },
   "kammerspiele": {
    "ok": true,
-   "count": 173
+   "count": 171
   },
   "volkstheater": {
    "ok": true,
-   "count": 104
+   "count": 105
   },
   "deutsches-theater": {
    "ok": true,
@@ -51,29 +51,27 @@
    "ok": false,
    "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.in-muenchen.de/locations/nationaltheater.html",
    "kept_previous": true,
-   "count": 142
+   "count": 138
   },
   "gaertnerplatz": {
-   "ok": false,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x7fb9cc2d27e0>, 'Connection to www.gaertnerplatztheater.de timed out.",
-   "kept_previous": true,
+   "ok": true,
    "count": 201
   },
   "museum-lichtspiele": {
    "ok": true,
-   "count": 144
+   "count": 131
   },
   "city-kino-atelier": {
    "ok": true,
-   "count": 139
+   "count": 124
   },
   "cinema-muenchen": {
    "ok": true,
-   "count": 41
+   "count": 37
   },
   "mathaeser": {
    "ok": true,
-   "count": 860
+   "count": 817
   },
   "tu-film": {
    "ok": true,
