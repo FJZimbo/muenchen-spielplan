@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T10:12:09+00:00",
+ "generated_at": "2026-12-25T10:25:21+00:00",
  "venues": {
   "residenztheater": {
    "ok": true,
@@ -54,7 +54,9 @@
    "count": 138
   },
   "gaertnerplatz": {
-   "ok": true,
+   "ok": false,
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x7fb0561a4ad0>, 'Connection to www.gaertnerplatztheater.de timed out.",
+   "kept_previous": true,
    "count": 201
   },
   "museum-lichtspiele": {
@@ -71,7 +73,7 @@
   },
   "mathaeser": {
    "ok": true,
-   "count": 817
+   "count": 775
   },
   "tu-film": {
    "ok": true,
