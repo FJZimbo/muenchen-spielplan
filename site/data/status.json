@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-30T10:38:09+00:00",
+ "generated_at": "2026-12-31T10:46:26+00:00",
  "venues": {
   "residenztheater": {
    "ok": true,
-   "count": 139
+   "count": 135
   },
   "kammerspiele": {
    "ok": true,
-   "count": 165
+   "count": 164
   },
   "volkstheater": {
    "ok": true,
-   "count": 97
+   "count": 95
   },
   "deutsches-theater": {
    "ok": true,
-   "count": 440
+   "count": 439
   },
   "metropoltheater": {
    "ok": true,
-   "count": 40
+   "count": 39
   },
   "schwere-reiter": {
    "ok": true,
@@ -35,7 +35,7 @@
   },
   "muenchner-philharmoniker": {
    "ok": true,
-   "count": 72
+   "count": 71
   },
   "brso": {
    "ok": true,
@@ -51,27 +51,29 @@
    "ok": false,
    "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.in-muenchen.de/locations/nationaltheater.html",
    "kept_previous": true,
-   "count": 129
+   "count": 126
   },
   "gaertnerplatz": {
-   "ok": true,
-   "count": 194
+   "ok": false,
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gaertnerplatztheater.de', port=443): Max retries exceeded with url: /de/type/u30-.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gaertnerplatztheater.de', port=443) at 0x7f2cced83ef0>, 'Connection to www.gaertnerplatztheater.de timed out.",
+   "kept_previous": true,
+   "count": 193
   },
   "museum-lichtspiele": {
    "ok": true,
-   "count": 163
+   "count": 146
   },
   "city-kino-atelier": {
    "ok": true,
-   "count": 169
+   "count": 155
   },
   "cinema-muenchen": {
    "ok": true,
-   "count": 29
+   "count": 26
   },
   "mathaeser": {
    "ok": true,
-   "count": 497
+   "count": 537
   },
   "tu-film": {
    "ok": true,
